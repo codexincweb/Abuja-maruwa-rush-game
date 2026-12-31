@@ -145,6 +145,26 @@ html.small .shead{padding:6px 0;font-size:18px}
 .famt{font-size:34px;color:#d6202a;margin:6px 0}
 .flight{display:flex;gap:6px;justify-content:center;margin-bottom:8px}.flight i{width:18px;height:18px;border-radius:50%;background:#33363d}.flight i:first-child{background:#ff2a1f;box-shadow:0 0 12px #ff2a1f}
 html.small #fine .ibox{padding:10px 18px}html.small .famt{font-size:26px;margin:2px 0}html.small #fine p{margin:3px 0 8px}
+#tabset{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;flex-shrink:0}
+.tabs{display:flex;gap:6px}
+#mlist{width:min(680px,100%);list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+#mlist li{display:grid;grid-template-columns:30px 1fr 62px;gap:8px;align-items:center;margin:0;padding:8px 10px;border-radius:10px;background:#ffffff14;opacity:.75}
+#mlist li b{text-align:center}#mlist li em{font-style:normal;text-align:right}
+#mlist li span{float:none;min-width:0}#mlist li.now{opacity:1;background:#c8ff3d;color:#08195c}
+#settings{overscroll-behavior:contain}
+#mlist li.mhead{display:block;opacity:1;background:none;text-align:center;font-weight:bold;color:#c8ff3d}
+#about{background:#05081c;z-index:7;overflow:hidden;padding:0!important}
+#about .reel{position:absolute;inset:0;overflow:hidden;container-type:size}
+#roll{position:absolute;left:0;right:0;top:0;text-align:center;color:#fff;font:15px/1.6 Arial,sans-serif;padding:0 24px;animation:roll 48s linear infinite}
+#roll h2{font:24px "Arial Black",Arial,sans-serif;margin:0;color:#c8ff3d}#roll h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#ffb400;margin:34px 0 6px}#roll p{margin:4px auto;max-width:460px}
+#roll:active{animation-play-state:paused}
+@keyframes roll{from{transform:translateY(100cqh)}to{transform:translateY(-100%)}}
+#aboutdone{position:absolute;top:10px;right:12px;z-index:1}
+#blink{position:fixed;inset:0;background:#05081c;opacity:0;pointer-events:none;z-index:5}#blink.on{animation:blink .9s ease-out}@keyframes blink{0%,30%{opacity:1}45%{opacity:0}60%{opacity:.8}100%{opacity:0}}
+#contact,#big{justify-content:center;background:#08195cee;z-index:7}
+#contact .ibox,#big .ibox{max-width:520px;text-align:center}#contact a{color:#14377d;font-weight:bold;word-break:break-all;user-select:text}#contact p,#big p{margin:8px 0}
+#contact .ibox button{padding:5px 12px;font-size:13px}#big .ibox>b{font-size:20px;display:block}
+.goal{grid-column:1/-1;width:100%;text-align:center;color:#fff;font:13px Arial,sans-serif;flex-shrink:0}.goal b{color:#c8ff3d;display:block;font-size:15px}.goal>i{display:block;height:8px;background:#ffffff33;border-radius:8px;margin-top:5px;overflow:hidden}.goal>i>i{display:block;height:100%;background:#c8ff3d}
 </style>
 <canvas id="c" aria-label="Abuja Maruwa Rush game"></canvas>
 <div id="load" class="screen"><h1>ABUJA <br>MARUWA <br>RUSH</h1><div class="by">by Codex Webworks</div>
@@ -186,25 +206,40 @@ var t=setInterval(function(){if(window.started||v>=25){clearInterval(t);return}l
 <p id="ihow" hidden>In Safari, tap the <strong>Share</strong> button, then <strong>Add to Home Screen</strong>.</p>
 <div><button id="iyes">Install</button><button id="ino">Not now</button></div></div></div>
 <div id="fine" class="screen" hidden><div class="ibox" role="alertdialog" aria-label="Traffic fine"><div class="flight"><i></i><i></i><i></i></div>
-<b>You jumped the red light</b><div class="famt">Fine: ₦600</div><p id="fpaid"></p><p>Wallet now ₦<span id="fwallet">0</span></p><button id="fok">Continue</button></div></div>
+<b id="fwhy">You jumped the red light</b><div class="famt">Fine: ₦600</div><p id="fpaid"></p><p>Wallet now ₦<span id="fwallet">0</span></p><button id="fok">Continue</button></div></div>
 <div id="toast" role="status"></div>
 <div id="say" role="status" hidden></div>
 <button id="stop" hidden aria-label="Stop at the traffic light"><b>STOP</b><small></small></button>
-<div id="settings" class="screen" hidden><div class="shead"><span>Settings</span><button id="garagebtn2">Keke Garage</button><button id="done">Done</button></div>
-<div class="sgrid">
+<div id="settings" class="screen" hidden><div class="shead"><span class="tabs"><button id="t-set" aria-pressed="true">Settings</button><button id="t-mis" aria-pressed="false">Missions</button></span><button id="garagebtn2">Keke Garage</button><button id="done">Done</button></div>
+<div id="tabset"><div class="sgrid">
 <div class="row"><span>Engine and effects</span><button id="o-fx">On</button></div>
 <div class="row"><span>Music</span><button id="o-music">On</button></div>
 <div class="row"><span>Shadows</span><button id="o-shadow">On</button></div>
 <div class="row" id="instrow" hidden><span>Add to home screen</span><button id="o-install">Install</button></div>
 <div class="row"><span>Graphics</span><button id="o-gfx">Auto</button></div>
 <div class="row"><span>Time of day</span><button id="o-time">Auto</button></div>
+<div class="row"><span>About the game</span><button id="aboutbtn">Read</button></div>
+<div class="row"><span>Advertise &amp; support</span><button id="contactbtn">Contact</button></div>
 <div class="row"><span>Game beats</span><button id="skip">Next ▶</button></div>
 <div class="row"><span>Music volume</span><button id="o-vol">Medium</button></div>
 <div class="row"><span>Steering</span><span><button id="o-bar">Handlebar</button> <button id="o-arrows">← →</button></span></div>
 <div class="row"><span>Keke colour</span><span style="display:flex;gap:8px"><button class="sw" data-c="#ffc400" aria-label="Yellow"></button><button class="sw" data-c="#1f8a46" aria-label="Green"></button><button class="sw" data-c="#c9251c" aria-label="Red"></button><button class="sw" data-c="#1d5fbf" aria-label="Blue"></button></span></div>
 </div>
 <div id="now"></div>
-<div style="font-size:18px;margin-top:8px">Missions</div><ol id="mlist"></ol></div>
+</div>
+<ol id="mlist" hidden></ol></div>
+<div id="about" class="screen" hidden><button id="aboutdone">Close</button><div class="reel"><div id="roll">
+<h2>ABUJA MARUWA RUSH</h2><p>by Codex Webworks</p>
+<h3>The game</h3><p>Drive a keke through the roads of Abuja. Pick your passengers, obey the lights, buy fuel and finish missions. Save your money, upgrade your keke, then buy a taxi and enter the places a keke cannot go.</p>
+<h3>The developer</h3><p><strong>Abubakar Ewenyi Abdulqudus</strong><br>known as Codex</p><p>Software developer, founder of Codex Webworks and Codex Dataplug</p><p>Student of Information and Media Technology, Federal University of Technology Minna</p><p>Director of Software, NAICTS'26</p>
+<h3>Music</h3><p>Original amapiano beats by Codex</p>
+<h3>The city</h3><p>City Gate<br>National Assembly<br>Supreme Court<br>Presidential Villa<br>ECOWAS<br>National Mosque<br>National Christian Centre<br>Banex Plaza<br>Wuse Market<br>Jabi Lake<br>Millennium Park<br>National Stadium<br>Nnamdi Azikiwe Airport<br>Aso Rock and Zuma Rock</p>
+<h3>Thank you</h3><p>To everyone who plays and shares this game.</p><h3>Advertise and support</h3><p>codexinc.web@gmail.com<br>www.codexwebworks.name.ng</p><p>© 2026 Codex Webworks</p></div></div></div>
+<div id="contact" class="screen" hidden><div class="ibox"><b>Advertise &amp; support</b><p>For advertisement and support, contact the developer.</p>
+<p><a href="mailto:codexinc.web@gmail.com">codexinc.web@gmail.com</a> <button data-copy="codexinc.web@gmail.com">Copy</button></p>
+<p><a href="https://www.codexwebworks.name.ng" target="_blank" rel="noopener">www.codexwebworks.name.ng</a> <button data-copy="www.codexwebworks.name.ng">Copy</button></p><button id="contactdone">Back</button></div></div>
+<div id="big" class="screen" hidden><div class="ibox" role="alertdialog"><b id="bigt"></b><p id="bigp"></p><button id="bigok">Open the garage</button> <button id="biglater">Later</button></div></div>
+<div id="blink" aria-hidden="true"></div>
 <div id="over" class="screen" hidden><div style="font-size:28px">Keke don spoil!</div><div id="final">0</div><div id="detail"></div><div id="best"></div>
 <button id="again">Drive again</button><a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/">Share on WhatsApp</a><button id="copy">Copy my score</button><button id="home" style="background:#fff">Main menu</button><input id="link" type="hidden" value="https://claude.ai/artifact/P83xL8887wHFCvwgqNhEZY"></div>
 <script>window.PWA=1;if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
