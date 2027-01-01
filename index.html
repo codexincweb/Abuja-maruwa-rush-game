@@ -31,6 +31,10 @@ button:focus-visible,.btn:focus-visible{outline:4px solid #fff}
 @media (prefers-reduced-motion:reduce){h1{animation:none}}
 #bar{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:190px;height:130px;touch-action:none;cursor:grab}
 #handle{width:100%;height:100%;transform-origin:50% 62%}
+#wheel{position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:158px;height:158px;touch-action:none;user-select:none;cursor:grab}
+#wheel{border-radius:50%;background:radial-gradient(closest-side,#0000 70%,#0004 86%,#0000)}
+#rim{display:block;width:100%;height:100%;transform-origin:50% 50%;pointer-events:none;will-change:transform}
+html.small #wheel{width:140px;height:140px;bottom:6px}
 #arrows{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;gap:12px}
 #pedals{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;gap:10px;align-items:flex-end}
 .pad{width:76px;height:76px;border-radius:50%;padding:0;background:#08195cd9;color:#fff;box-shadow:0 0 0 3px #fff8 inset;font-size:28px;touch-action:none;user-select:none}
@@ -193,6 +197,7 @@ var t=setInterval(function(){if(window.started||v>=25){clearInterval(t);return}l
 <path d="M36 34 Q50 26 68 42 M154 34 Q140 26 122 42" fill="none" stroke="#e8ebef" stroke-width="5" stroke-linecap="round"/>
 <circle cx="95" cy="80" r="24" fill="#22252c" stroke="#fff" stroke-width="3"/><circle cx="95" cy="80" r="10" fill="#ffc400"/><path d="M95 104 V124" stroke="#c9ced6" stroke-width="12" stroke-linecap="round"/></svg></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#9aa3af"/><stop offset="1" stop-color="#dfe3e9"/></linearGradient></defs></svg>
+<div id="wheel" hidden role="slider" aria-label="Steering wheel. Turn it to steer." aria-valuenow="0"><img id="rim" alt="" draggable="false"></div>
 <div id="arrows" hidden><button id="left" class="turn" aria-label="Steer left"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="3" y="3" width="74" height="74" rx="20" fill="url(#chrome)" stroke="#15171c" stroke-width="4"/><rect x="11" y="11" width="58" height="58" rx="15" fill="#08195c"/><path d="M20 40 L42 20 V31 H60 V49 H42 V60Z" fill="#c8ff3d" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button><button id="right" class="turn" aria-label="Steer right"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="3" y="3" width="74" height="74" rx="20" fill="url(#chrome)" stroke="#15171c" stroke-width="4"/><rect x="11" y="11" width="58" height="58" rx="15" fill="#08195c"/><path d="M60 40 L38 20 V31 H20 V49 H38 V60Z" fill="#c8ff3d" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button></div>
 <div id="pedals" hidden><button id="gas" aria-label="Accelerate. Hold to go faster."><svg viewBox="0 0 70 120" aria-hidden="true"><rect x="3" y="3" width="64" height="114" rx="24" fill="#15171c"/><rect x="8" y="8" width="54" height="104" rx="20" fill="#14773c"/>
 <path d="M22 20 H48 Q53 20 52 26 L48 96 Q47 101 42 101 H28 Q23 101 22 96 L18 26 Q17 20 22 20Z" fill="url(#chrome)" stroke="#2a2e35" stroke-width="3"/><g fill="#2a2e35"><circle cx="29" cy="34" r="3.4"/><circle cx="41" cy="34" r="3.4"/><circle cx="35" cy="48" r="3.4"/><circle cx="29" cy="62" r="3.4"/><circle cx="41" cy="62" r="3.4"/><circle cx="35" cy="76" r="3.4"/><circle cx="35" cy="90" r="3.4"/></g></svg></button><button id="brake" aria-label="Brake. Away from traffic, keep holding to reverse."><svg viewBox="0 0 100 100" aria-hidden="true">
@@ -222,7 +227,8 @@ var t=setInterval(function(){if(window.started||v>=25){clearInterval(t);return}l
 <div class="row"><span>Advertise &amp; support</span><button id="contactbtn">Contact</button></div>
 <div class="row"><span>Game beats</span><button id="skip">Next ▶</button></div>
 <div class="row"><span>Music volume</span><button id="o-vol">Medium</button></div>
-<div class="row"><span>Steering</span><span><button id="o-bar">Handlebar</button> <button id="o-arrows">← →</button></span></div>
+<div class="row"><span>Keke steering</span><span><button id="o-bar">Handlebar</button> <button id="o-arrows">← →</button></span></div>
+<div class="row"><span>Car steering</span><span><button id="o-carrows">← →</button> <button id="o-cwheel">Steering wheel</button></span></div>
 <div class="row"><span>Keke colour</span><span style="display:flex;gap:8px"><button class="sw" data-c="#ffc400" aria-label="Yellow"></button><button class="sw" data-c="#1f8a46" aria-label="Green"></button><button class="sw" data-c="#c9251c" aria-label="Red"></button><button class="sw" data-c="#1d5fbf" aria-label="Blue"></button></span></div>
 </div>
 <div id="now"></div>
