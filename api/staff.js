@@ -3,7 +3,8 @@ const crypto = require('crypto');
 const { redis, hash, day, ip, ready } = require('./_db');
 const EVENTS = ['visit', 'install', 'web', 'iphone', 'game'];
 const HOURS = 12;
-const sign = exp => crypto.createHmac('sha256', hash('session:' + process.env.STAFF_ID)).update(String(exp)).digest('hex');
+const staffId = () => String(process.env.STAFF_ID || '').trim();
+const sign = exp => crypto.createHmac('sha256', hash('session:' + staffId())).update(String(exp)).digest('hex');
 const same = (a, b) => crypto.timingSafeEqual(crypto.createHash('sha256').update(a).digest(), crypto.createHash('sha256').update(b).digest());
 const cookie = (v, age) => `staff=${v}; Path=/api/staff; Max-Age=${age}; HttpOnly; Secure; SameSite=Strict`;
 function signedIn(req) {
@@ -15,8 +16,12 @@ const pairs = a => { const o = []; for (let i = 0; i < (a || []).length; i += 2)
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
-    const ID = process.env.STAFF_ID || '';
-    if (!ready() || !/^[A-Za-z0-9]{5}$/.test(ID)) return res.status(503).json({ error: 'Not set up yet. Add the database and STAFF_ID in Vercel, then redeploy.' });
+    const ID = staffId();
+    const missing = [];
+    if (!ready()) missing.push('The database is not connected to this project.');
+    if (!ID) missing.push('STAFF_ID is not found.');
+    else if (!/^[A-Za-z0-9]{5}$/.test(ID)) missing.push('STAFF_ID must be exactly 5 letters or numbers, with no symbols or quotes.');
+    if (missing.length) return res.status(503).json({ error: missing.join(' ') + ' Fix it in Vercel, then redeploy.' });
 
     if (req.method === 'POST') {
       let body = req.body;

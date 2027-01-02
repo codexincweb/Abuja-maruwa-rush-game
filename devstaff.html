@@ -39,12 +39,14 @@ th{color:var(--soft);font-size:.85rem}
 <script>
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function login(msg){
+function login(msg,typed){
   app.innerHTML='<form><h1>Staff sign in</h1><input id="id" type="password" maxlength="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Staff ID" required><button>Enter</button><p class="err" role="alert">'+esc(msg||'')+'</p></form>';
+  document.getElementById('id').value=typed||'';
   app.querySelector('form').onsubmit=async e=>{e.preventDefault();
-    const r=await fetch('/api/staff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:document.getElementById('id').value})}).catch(()=>null);
+    const id=document.getElementById('id').value.trim();
+    const r=await fetch('/api/staff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})}).catch(()=>null);
     if(r&&r.ok)return load();
-    login(r?(await r.json().catch(()=>({}))).error||'Could not sign in.':'No network.')};
+    login(r?(await r.json().catch(()=>({}))).error||'Could not sign in.':'No network.',id)};
 }
 const rows=a=>a.length?'<table>'+a.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>':'<p>Nothing yet.</p>';
 async function load(){

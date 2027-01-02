@@ -1,7 +1,9 @@
 // talks to Upstash Redis over its REST address; the two values come from Vercel's environment
 const crypto = require('crypto');
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Vercel may put a prefix in front of these names (like STORAGE_KV_REST_API_URL), so match the ending
+const env = (...ends) => { for (const end of ends) { const k = Object.keys(process.env).find(n => n === end || n.endsWith('_' + end)); if (k) return process.env[k] } };
+const URL_ = env('KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL');
+const TOKEN = env('KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN');
 
 async function redis(commands) {
   const res = await fetch(URL_ + '/pipeline', { method: 'POST', headers: { Authorization: 'Bearer ' + TOKEN }, body: JSON.stringify(commands) });
