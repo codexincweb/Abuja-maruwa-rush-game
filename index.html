@@ -138,5 +138,18 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'
   document.getElementById('install').innerHTML='<h2 id="iphone">Install on iPhone</h2><ol><li><span>Open this page in <b>Safari</b>.</span></li><li><span>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>, then <b>Add</b>.</span></li><li><span>Open <b>Maruwa Rush</b> from your home screen and turn your phone sideways.</span></li></ol>';
 }
 </script>
+<script>
+// counts visits and button taps for the staff page
+(function(){
+  function source(){var q=new URLSearchParams(location.search).get('ref')||'',r=document.referrer,t=(q+' '+r).toLowerCase();
+    var list=[['Twitter',/twitter|\/\/t\.co|x\.com/],['WhatsApp',/whatsapp|wa\.me/],['Facebook',/facebook|fb\./],['Instagram',/instagram/],['TikTok',/tiktok/],['Telegram',/telegram|t\.me/],['Google',/google/]];
+    for(var i=0;i<list.length;i++)if(list[i][1].test(t))return list[i][0];
+    return r||q?'Other':'Direct'}
+  function send(event){try{navigator.sendBeacon('/api/track',JSON.stringify({event:event,source:source()}))}catch(e){}}
+  send('visit');
+  document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href');
+    if(h==='MaruwaRush.apk')send('install');else if(h==='play.html')send('web');else if(h==='#iphone')send('iphone')});
+})();
+</script>
 </body>
 </html>

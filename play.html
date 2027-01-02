@@ -248,7 +248,7 @@ var t=setInterval(function(){if(window.started||v>=25){clearInterval(t);return}l
 <div id="blink" aria-hidden="true"></div>
 <div id="over" class="screen" hidden><div style="font-size:28px">Keke don spoil!</div><div id="final">0</div><div id="detail"></div><div id="best"></div>
 <button id="again">Drive again</button><a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/">Share on WhatsApp</a><button id="copy">Copy my score</button><button id="home" style="background:#fff">Main menu</button><input id="link" type="hidden" value="https://claude.ai/artifact/P83xL8887wHFCvwgqNhEZY"></div>
-<script>window.PWA=1;if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<script>window.PWA=1;if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});addEventListener('click',function g(e){if(e.target.closest&&e.target.closest('#go')){removeEventListener('click',g,true);try{navigator.sendBeacon('/api/track',JSON.stringify({event:'game'}))}catch(x){}}},true);</script>
 <script>
 (function(){var files=["part1.js", "part2.js", "part3.js", "part4.js", "game.js"],done=0;files.forEach(function(f){var s=document.createElement('script');s.src=f;s.async=false;
 s.onload=function(){loadAt(5+Math.round(56*++done/files.length))};
