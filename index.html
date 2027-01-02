@@ -67,7 +67,7 @@ footer p{margin:0 0 6px;color:var(--soft);overflow-wrap:anywhere}
     <div class="by"><img src="land/badge.webp" alt="">A game by Codex Webworks</div>
     <h1>Abuja<span>Maruwa Rush</span></h1>
     <p class="lead">Drive a keke through the capital. Carry passengers, earn naira and hustle your way up to the Big Boy of Abuja.</p>
-    <div class="btns">
+    <div class="btns" id="btns">
       <a class="btn get" href="MaruwaRush.apk" download>Install the game · Android, 10 MB</a>
       <p class="note">Free. The installed app runs smoother than the browser. If the download does not start inside Twitter or WhatsApp, open this page in Chrome.</p>
       <a class="btn web" href="play.html">Play in your browser</a>
@@ -77,7 +77,7 @@ footer p{margin:0 0 6px;color:var(--soft);overflow-wrap:anywhere}
 </header>
 
 <main>
-<section class="wrap">
+<section class="wrap" id="install">
   <h2>How to install</h2>
   <ol>
     <li><span>Tap <b>Install the game</b> and wait for <b>MaruwaRush.apk</b> to finish downloading.</span></li>
@@ -124,5 +124,11 @@ footer p{margin:0 0 6px;color:var(--soft);overflow-wrap:anywhere}
   </div>
   <p class="copy">Made by Abubakar Ewenyi Abdulqudus (Codex). © 2027 Codex Webworks.</p>
 </footer>
+<script>
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1){
+  document.getElementById('btns').innerHTML='<a class="btn get" href="#iphone">Install on iPhone</a><p class="note">Free. No App Store needed.</p><a class="btn web" href="play.html">Play in your browser</a><p class="note">It might lag on older iPhones.</p>';
+  document.getElementById('install').innerHTML='<h2 id="iphone">Install on iPhone</h2><ol><li><span>Open this page in <b>Safari</b>.</span></li><li><span>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>, then <b>Add</b>.</span></li><li><span>Open <b>Maruwa Rush</b> from your home screen and turn your phone sideways.</span></li></ol>';
+}
+</script>
 </body>
 </html>
